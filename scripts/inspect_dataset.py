@@ -2,6 +2,8 @@
 from pathlib import Path
 import json
 import numpy as np
+import matplotlib
+matplotlib.use("Agg")  # save-only script: no window, works without Tk
 import matplotlib.pyplot as plt
 from torchvision.datasets import FashionMNIST
 

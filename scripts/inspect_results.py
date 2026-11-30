@@ -8,6 +8,8 @@ import csv
 import json
 from pathlib import Path
 import numpy as np
+import matplotlib
+matplotlib.use("Agg")  # save-only script: no window, works without Tk
 import matplotlib.pyplot as plt
 from sklearn.metrics import accuracy_score, f1_score, confusion_matrix, classification_report
 

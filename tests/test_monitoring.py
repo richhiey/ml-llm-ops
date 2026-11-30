@@ -180,9 +180,14 @@ def test_published_files_are_hashed_and_parsed_from_one_consumed_snapshot(
         handle = open_file(path, mode, *args, **kwargs)
         if path == target_path and mode in ("r", "rb") and not replaced:
             replaced = True
+            # Retain the opened snapshot before replacing the published pathname.
+            # BytesIO models the old open handle without Windows delete-sharing requirements.
+            consumed = handle.read()
+            handle.close()
             temporary = directory / "replacement.tmp"
             temporary.write_bytes(replacement)
             temporary.replace(target_path)
+            return io.BytesIO(consumed) if "b" in mode else io.StringIO(consumed)
         return handle
 
     monkeypatch.setattr(Path, "open", replace_after_open)
